@@ -130,3 +130,52 @@ function rane_contact_phone_uri( $number ) {
 	$number = preg_replace( '/[\s().-]+/', '', trim( $number ) );
 	return preg_match( '/^\+?[0-9]{7,15}$/D', $number ) ? 'tel:' . $number : '';
 }
+
+/**
+ * Allow editors to replace the homepage's default project steps.
+ */
+function rane_register_commercial_project_steps() {
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_rane_commercial_project',
+			'title'    => __( 'Homepage Project Steps', 'rane-starter' ),
+			'fields'   => array(
+				array(
+					'key'          => 'field_rane_commercial_project_steps',
+					'name'         => 'commercial_project_steps',
+					'label'        => __( 'Project steps', 'rane-starter' ),
+					'instructions' => __( 'Leave empty to show the four default project steps.', 'rane-starter' ),
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'sub_fields'   => array(
+						array(
+							'key'      => 'field_rane_commercial_project_step_title',
+							'name'     => 'step_title',
+							'label'    => __( 'Title', 'rane-starter' ),
+							'type'     => 'text',
+							'required' => 1,
+						),
+						array(
+							'key'       => 'field_rane_commercial_project_step_description',
+							'name'      => 'step_description',
+							'label'     => __( 'Description', 'rane-starter' ),
+							'type'      => 'textarea',
+							'rows'      => 3,
+							'required'  => 1,
+						),
+					),
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'page_type',
+						'operator' => '==',
+						'value'    => 'front_page',
+					),
+				),
+			),
+		)
+	);
+}
+add_action( 'acf/init', 'rane_register_commercial_project_steps' );
