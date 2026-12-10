@@ -2442,3 +2442,234 @@ h2 {
 a {
   color: #3a3a3a;
 }
+/* Strategic Power homepage */
+.commercial-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #0867a7;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.commercial-button:visited {
+  color: #fff;
+}
+
+.commercial-button:hover,
+.commercial-button:focus-visible {
+  background: #064b7c;
+  color: #fff;
+}
+
+.commercial-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.commercial-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: min(90%, 1440px);
+  min-height: clamp(450px, 39vw, 620px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #092338;
+  color: #fff;
+}
+
+.commercial-hero__image,
+.commercial-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.commercial-hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+.commercial-hero::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #081f33 0%, rgb(8 31 51 / 91%) 34%, rgb(8 31 51 / 22%) 100%);
+}
+
+.commercial-hero__content {
+  padding: clamp(28px, 6vw, 86px);
+}
+
+.commercial-hero h1 {
+  max-width: 18ch;
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.commercial-hero__intro {
+  max-width: 50ch;
+  margin-bottom: 22px;
+  color: #ecf5fc;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+.commercial-hero__intro p:last-child,
+.commercial-solution__body p:last-child {
+  margin-bottom: 0;
+}
+
+.commercial-button--hero {
+  background: #bce5ff;
+  color: #092338;
+}
+
+.commercial-button--hero:visited {
+  color: #092338;
+}
+
+.commercial-button--hero:hover,
+.commercial-button--hero:focus-visible {
+  background: #fff;
+  color: #092338;
+}
+
+.commercial-hero__benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  margin: 30px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 32%);
+  color: #ecf5fc;
+  font-size: .9rem;
+  list-style: none;
+}
+
+.commercial-hero__benefits li::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 2px 0;
+  border-radius: 50%;
+  background: #85cefa;
+  content: "";
+}
+
+#what-we-do.commercial-solutions {
+  margin-top: clamp(36px, 6vw, 80px);
+  padding: clamp(32px, 5vw, 68px) 0 !important;
+  background: #eef5fa;
+}
+
+.commercial-solutions__header {
+  max-width: 60ch;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.commercial-solutions__header h2,
+.commercial-solution h3 {
+  margin: 0 0 12px;
+  color: #0b2d47;
+  line-height: 1.15;
+}
+
+.commercial-solutions__header h2 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+}
+
+.commercial-solutions__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 30px);
+}
+
+.commercial-solution {
+  overflow: hidden;
+  border: 1px solid #d8e6f0;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.commercial-solution__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.commercial-solution__body {
+  padding: clamp(16px, 2vw, 28px);
+}
+
+.commercial-solution h3 {
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
+}
+
+.commercial-header .main-header__row {
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 36px);
+}
+
+.commercial-header .main-header__col--logo {
+  flex-basis: auto;
+}
+
+.commercial-header__cta {
+  margin-left: auto;
+}
+
+.commercial-enquiry {
+  width: min(100%, 680px);
+  margin: 36px auto 0;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #d8e6f0;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.commercial-header__cta .commercial-button {
+  padding-inline: 14px;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .commercial-hero {
+    min-height: 0;
+  }
+
+  .commercial-hero::before {
+    background: linear-gradient(90deg, rgb(8 31 51 / 96%), rgb(8 31 51 / 70%));
+  }
+
+  .commercial-solutions__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .commercial-header .main-header__row {
+    gap: 8px;
+  }
+
+  .commercial-header .home-link__logo {
+    width: clamp(98px, 28vw, 150px);
+  }
+
+  .commercial-header__cta .commercial-button {
+    padding-inline: 9px;
+    font-size: .75rem;
+  }
+}

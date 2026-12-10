@@ -5,10 +5,9 @@
 
 // Vars
 $company_logo_opt = get_field( 'company_logo_opt', 'option' );
-$company_logo_opt_url = $company_logo_opt[ 'url' ];
+$company_logo_opt_url = $company_logo_opt['url'] ?? '';
 $company_name_opt = get_field( 'company_name_opt', 'option' );
-$hdr_opts_tel = get_field( 'company_tel_opt', 'options' );
-$hdr_opts_email = get_field( 'company_email_opt', 'options' );
+$contact_url = is_front_page() ? '#contact-us' : home_url( '/#contact-us' );
 
 // Nav
 $nav_args = array(
@@ -17,14 +16,14 @@ $nav_args = array(
 	"menu_class" => "main-browse-nav" // set class of UL
 );
 ?>
-<div class="main-header">
+<div class="main-header commercial-header">
 	<div class="container">
 		<div class="main-header__row">
 
 
 			<div class="main-header__col main-header__col--logo">
-				<a href="/" class="home-link">
-					<img src="<?php echo $company_logo_opt_url; ?>" alt="<?php echo $company_name_opt; ?>" class="home-link__logo">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="home-link">
+					<img src="<?php echo esc_url( $company_logo_opt_url ); ?>" alt="<?php echo esc_attr( $company_name_opt ); ?>" class="home-link__logo">
 				</a>
 			</div>
 
@@ -33,23 +32,13 @@ $nav_args = array(
 				<?php wp_nav_menu($nav_args); ?>
 			</div>
 
-			<div class="main-header__burger">
-				<a href="#" class="js-toggle-nav main-header__burger-link">
-					<i class="fa-solid fa-bars"></i>
-				</a>
+			<div class="commercial-header__cta">
+				<a href="<?php echo esc_url( $contact_url ); ?>" class="commercial-button"><?php esc_html_e( 'Discuss your project', 'rane-starter' ); ?></a>
 			</div>
-			<div class="header_contact_col">
-				<div class="header_phone">
-					<a href="tel:<?php echo $hdr_opts_tel; ?>">
-						<?php echo $hdr_opts_tel; ?>
-					</a>
-				</div>
-
-				<div class="header_email">
-					<a href="mailto:<?php echo $hdr_opts_email; ?>">
-						<?php echo $hdr_opts_email; ?>
-					</a>
-				</div>		
+			<div class="main-header__burger">
+				<a href="#" class="js-toggle-nav main-header__burger-link" aria-label="<?php esc_attr_e( 'Open navigation', 'rane-starter' ); ?>">
+					<i class="fa-solid fa-bars" aria-hidden="true"></i>
+				</a>
 			</div>
 		</div>		
 	</div>	
@@ -65,11 +54,10 @@ jQuery.noConflict();
 
 	    $(".js-toggle-nav, .slideout-menu-toggle").click(function(e){
 
-	        console.log("clicked!");
+	        e.preventDefault();
 
 	        // create menu variables
 	        var slideoutMenu = $('.slideout-menu');
-	        var slideoutMenuWidth = $('.slideout-menu').width();
 
 	        // toggle open class
 	        slideoutMenu.toggleClass("active");

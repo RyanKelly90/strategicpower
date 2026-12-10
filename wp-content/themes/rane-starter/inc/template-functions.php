@@ -123,3 +123,10 @@ function add_facebook_pixel() {
     }
 }
 add_action('wp_head', 'add_facebook_pixel');
+/**
+ * Format a company telephone number for a tel URL.
+ */
+function rane_contact_phone_uri( $number ) {
+	$number = preg_replace( '/[\s().-]+/', '', trim( $number ) );
+	return preg_match( '/^\+?[0-9]{7,15}$/D', $number ) ? 'tel:' . $number : '';
+}
