@@ -1,0 +1,27 @@
+name: Theme checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: |
+          php --version
+          find wp-content/themes/rane-starter -type f -name '*.php' -print0 |
+            xargs -0 -r -n1 php -l
+      - name: Check theme JavaScript syntax
+        shell: bash
+        run: |
+          node --version
+          for script in wp-content/themes/rane-starter/js/*.js; do
+            node --check "$script"
+          done
