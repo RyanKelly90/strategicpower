@@ -3,12 +3,6 @@
  * Commercial energy homepage hero.
  */
 
-$hero_image = get_field( 'hero_bg' );
-if ( empty( $hero_image['url'] ) ) {
-	$solutions = get_field( 'what_we_do_boxes' );
-	$hero_image = $solutions[0]['what_we_do_box_background'] ?? array();
-}
-
 $hero_title = trim( wp_strip_all_tags( (string) get_field( 'hero_title_main' ) ) );
 if ( '' === $hero_title || 'Renewable Energy Solutions That Work for You' === $hero_title ) {
 	$hero_title = __( 'On-site energy for businesses with high electricity demand', 'rane-starter' );
@@ -21,9 +15,7 @@ $hero_label = get_field( 'hero_btn_text' ) ?: __( 'Discuss your project', 'rane-
 ?>
 
 <section class="commercial-hero" aria-labelledby="commercial-hero-title">
-	<?php if ( ! empty( $hero_image['url'] ) ) : ?>
-		<img class="commercial-hero__image" src="<?php echo esc_url( $hero_image['url'] ); ?>" alt="" fetchpriority="high">
-	<?php endif; ?>
+	<img class="commercial-hero__image" src="<?php echo esc_url( get_theme_file_uri( '/images/homepage/commercial-solar-campus.jpg' ) ); ?>" alt="" fetchpriority="high">
 	<div class="commercial-hero__content">
 		<h1 id="commercial-hero-title"><?php echo esc_html( $hero_title ); ?></h1>
 		<div class="commercial-hero__intro"><?php echo wp_kses_post( wpautop( $hero_content ) ); ?></div>

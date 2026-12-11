@@ -3,7 +3,6 @@
  * Homepage contact details from Company Details.
  */
 
-$image = get_field( 'where_image' );
 $title = get_field( 'where_title' );
 $content = get_field( 'where_content' );
 $address = get_field( 'company_addr_opt', 'options' );
@@ -17,17 +16,15 @@ $map_url = $map_address ? add_query_arg( array( 'api' => '1', 'query' => rawurle
 <section id="contact-us" class="section bg-off-white">
 	<div class="container">
 		<div class="row">
-			<?php if ( ! empty( $image['url'] ) ) : ?>
-				<div class="col-2 bg-off-white map-img">
-					<?php if ( $map_url ) : ?>
-						<a href="<?php echo esc_url( $map_url ); ?>" aria-label="<?php esc_attr_e( 'Find the registered office on Google Maps', 'rane-starter' ); ?>">
-					<?php endif; ?>
-					<img src="<?php echo esc_url( $image['url'] ); ?>" alt="">
-					<?php if ( $map_url ) : ?>
-						</a>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
+			<div class="col-2 bg-off-white map-img">
+				<?php if ( $map_url ) : ?>
+					<a href="<?php echo esc_url( $map_url ); ?>" aria-label="<?php esc_attr_e( 'Find the registered office on Google Maps', 'rane-starter' ); ?>">
+				<?php endif; ?>
+				<img src="<?php echo esc_url( get_theme_file_uri( '/images/homepage/belfast-waterfront.jpg' ) ); ?>" alt="" loading="lazy" decoding="async">
+				<?php if ( $map_url ) : ?>
+					</a>
+				<?php endif; ?>
+			</div>
 			<div class="col-2 vertical_center">
 				<div class="section-header">
 					<h2><?php echo esc_html( $title ); ?></h2>

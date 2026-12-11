@@ -8,6 +8,11 @@ if ( ! $title || 0 === strpos( wp_strip_all_tags( $title ), 'We’ll design a so
 	$title = __( 'On-site energy solutions', 'rane-starter' );
 }
 $intro = get_field( 'what_we_do_intro' );
+$solution_images = array(
+	'commercial-solar-pv'       => 'commercial-rooftop-solar.jpg',
+	'power-purchase-agreements' => 'energy-project-planning.jpg',
+	'energy-storage-solutions'  => 'commercial-battery-storage.jpg',
+);
 ?>
 
 <section id="what-we-do" class="section commercial-solutions" aria-labelledby="commercial-solutions-title">
@@ -22,13 +27,19 @@ $intro = get_field( 'what_we_do_intro' );
 			<div class="commercial-solutions__grid">
 				<?php while ( have_rows( 'what_we_do_boxes' ) ) : the_row(); ?>
 					<?php
-					$image = get_sub_field( 'what_we_do_box_background' );
 					$name = get_sub_field( 'what_we_do_box_name' );
 					$description = get_sub_field( 'what_we_do_box_desc' );
+					$image_file = $solution_images[ sanitize_title( (string) $name ) ] ?? '';
+					if ( $image_file ) {
+						$image_url = get_theme_file_uri( '/images/homepage/' . $image_file );
+					} else {
+						$image = get_sub_field( 'what_we_do_box_background' );
+						$image_url = $image['url'] ?? '';
+					}
 					?>
 					<article class="commercial-solution">
-						<?php if ( ! empty( $image['url'] ) ) : ?>
-							<img class="commercial-solution__image" src="<?php echo esc_url( $image['url'] ); ?>" alt="" loading="lazy" decoding="async">
+						<?php if ( ! empty( $image_url ) ) : ?>
+							<img class="commercial-solution__image" src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" decoding="async">
 						<?php endif; ?>
 						<div class="commercial-solution__body">
 							<h3><?php echo esc_html( $name ); ?></h3>
