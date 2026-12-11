@@ -2718,7 +2718,13 @@ a {
 
 
 .commercial-sectors {
-  background-color: #f4f7fa;
+  background: linear-gradient(180deg, rgb(8 31 51 / 82%), rgb(8 31 51 / 36%)),
+    #081f33 url("../images/homepage/industrial-estate.jpg") center / cover no-repeat;
+}
+
+.commercial-sectors .commercial-solutions__header,
+.commercial-sectors .commercial-solutions__header h2 {
+  color: #fff;
 }
 
 .commercial-sectors__grid {
@@ -2728,6 +2734,23 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.commercial-sectors__grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.commercial-sectors__icon {
+  display: grid;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 10px;
+  background: #e2f1fb;
+  color: #064b7c;
+  font-size: 1rem;
 }
 
 @media (max-width: 599px) {
