@@ -2,6 +2,10 @@ name: Deploy staging
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Theme checks]
+    branches: [main]
+    types: [completed]
 
 permissions:
   contents: read
@@ -11,7 +15,13 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_sha == github.sha))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
