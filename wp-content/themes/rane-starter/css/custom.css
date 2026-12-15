@@ -341,18 +341,15 @@ p:first-of-type {
 /* Slideout Nav
 /* ===================== */
 
-.slideout-menu {    
-  width: 350px;
+.slideout-menu {
   position: fixed;
-  top: 0; 
-  left: -350px; 
-/*  left: 0;*/
-  height: 100%; 
-  background: #333;
+  inset: 0 auto 0 0;
   z-index: 100;
-  /*overflow-y: scroll;*/
+  width: min(350px, 100%);
+  overflow-y: auto;
+  visibility: hidden;
+  transform: translateX(-100%);
   background-color: var(--brand-main);
-  transition: 0.5s;
 }
 
 body.admin-bar .slideout-menu {
@@ -360,8 +357,9 @@ body.admin-bar .slideout-menu {
 }
 
 .slideout-menu.active {
-  box-shadow: 0 21px 27px rgb(0 0 0 / 90%);
-  left: 0;
+  box-shadow: 0 12px 32px rgb(8 31 51 / 32%);
+  visibility: visible;
+  transform: translateX(0);
 }
 
 .slideout-menu i {
@@ -381,17 +379,20 @@ body.admin-bar .slideout-menu {
 /* Style up the toggle menu "x" */
 .slideout-menu .slideout-menu-toggle {
   position: absolute;
-  top: 12px;
+  top: 2px;
   right: 10px;
-  display: inline-block;
-  padding: 6px 9px 5px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
   font-family: Arial, sans-serif;
   font-weight: bold;
   line-height: 1;
-  background: var(--brand-blue);
+  background: transparent;
   color: white;
-  text-decoration: none;
-  vertical-align: top;
 }
 
 .slideout-menu .slideout-menu-toggle:hover {
@@ -408,8 +409,7 @@ body.admin-bar .slideout-menu {
 
 /* And now the list items */
 .slideout-menu ul li {
-  /*border-top: 1px solid #454545;
-  border-bottom: 1px solid #151515;*/
+  position: relative;
 }
 
 /* The anchor elements within the list items */
@@ -480,7 +480,7 @@ body.admin-bar .slideout-menu {
 
 .slideout-menu ul .sub-menu li a {
   text-align: center;
-  background-color: #2b673f !important;
+  background-color: #0b2d47;
 }
 
 @media (min-width: 1024px){
@@ -520,6 +520,13 @@ body.admin-bar .slideout-menu {
 }
 
 .main-header__burger-link {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
   color: var(--brand-main) !important;
 }
 
@@ -2458,9 +2465,7 @@ a {
   isolation: isolate;
   display: grid;
   align-items: center;
-  width: min(90%, 1440px);
   min-height: clamp(450px, 39vw, 620px);
-  margin: 0 auto;
   overflow: hidden;
   border-radius: 20px;
   background: #092338;
@@ -2711,7 +2716,7 @@ a {
   }
 
   .commercial-header .home-link__logo {
-    width: clamp(98px, 28vw, 150px);
+    width: clamp(86px, 27vw, 150px);
   }
 
   .commercial-header__cta .commercial-button {
@@ -2814,4 +2819,59 @@ a {
 .homepage-journey-image {
   min-height: clamp(220px, 35vw, 440px);
   background-image: url("../images/homepage/industrial-rooftop-project.jpg");
+}
+
+@media (max-width: 767px) {
+  #about-us .grid-container {
+    grid-template-rows: repeat(2, clamp(100px, 24vw, 160px));
+  }
+
+  #about-us .grid-top {
+    grid-row: 1;
+  }
+
+  #about-us .grid-btm-lft {
+    grid-area: 2 / 1 / 3 / 7;
+  }
+
+  #about-us .grid-btm-rgt {
+    grid-area: 2 / 7 / 3 / 13;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slideout-menu.active {
+    animation: mobile-menu-enter 200ms ease-out;
+  }
+
+  .commercial-button,
+  .commercial-enquiry .frm_button_submit {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  @supports (animation-timeline: view()) {
+    .commercial-solutions__grid > .commercial-solution,
+    .commercial-sectors__grid > .commercial-solution,
+    .commercial-project__steps > .commercial-solution {
+      animation: commercial-card-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes mobile-menu-enter {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes commercial-card-enter {
+  from {
+    opacity: .86;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

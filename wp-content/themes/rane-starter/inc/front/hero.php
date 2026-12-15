@@ -14,7 +14,7 @@ $hero_url = is_array( $hero_link ) ? ( $hero_link['url'] ?? '' ) : $hero_link;
 $hero_label = get_field( 'hero_btn_text' ) ?: __( 'Discuss your project', 'rane-starter' );
 ?>
 
-<section class="commercial-hero" aria-labelledby="commercial-hero-title">
+<section class="container commercial-hero" aria-labelledby="commercial-hero-title">
 	<img class="commercial-hero__image" src="<?php echo esc_url( get_theme_file_uri( '/images/homepage/commercial-solar-campus.jpg' ) ); ?>" alt="" fetchpriority="high">
 	<div class="commercial-hero__content">
 		<h1 id="commercial-hero-title"><?php echo esc_html( $hero_title ); ?></h1>

@@ -36,55 +36,51 @@ $nav_args = array(
 				<a href="<?php echo esc_url( $contact_url ); ?>" class="commercial-button"><?php esc_html_e( 'Discuss your project', 'rane-starter' ); ?></a>
 			</div>
 			<div class="main-header__burger">
-				<a href="#" class="js-toggle-nav main-header__burger-link" aria-label="<?php esc_attr_e( 'Open navigation', 'rane-starter' ); ?>">
+				<button type="button" class="js-toggle-nav main-header__burger-link" aria-controls="mobile-navigation" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open navigation', 'rane-starter' ); ?>">
 					<i class="fa-solid fa-bars" aria-hidden="true"></i>
-				</a>
+				</button>
 			</div>
 		</div>		
 	</div>	
 </div>
-<script type="text/javascript">
-jQuery.noConflict();
-(function( $ ) {
-	$(function() {
-    	
-    	/* ======================================== */  
-	    /* Handle the slideout menu
-	    /* ======================================== */
+<script>
+jQuery(function ($) {
+	const menu = $('#mobile-navigation');
+	const toggle = $('.js-toggle-nav');
+	const close = menu.find('.slideout-menu-toggle');
 
-	    $(".js-toggle-nav, .slideout-menu-toggle").click(function(e){
+	function setOpen(open, restoreFocus = false) {
+		toggle.attr('aria-expanded', String(open));
+		menu.toggleClass('active', open);
+		if (open) {
+			close.trigger('focus');
+		} else if (restoreFocus) {
+			toggle.trigger('focus');
+		}
+	}
 
-	        e.preventDefault();
+	toggle.on('click', () => setOpen(!menu.hasClass('active')));
+	close.on('click', () => setOpen(false, true));
+	menu.on('click', 'a', () => setOpen(false));
+	$(document).on('keydown', (event) => {
+		if (event.key === 'Escape' && menu.hasClass('active')) {
+			setOpen(false, true);
+		}
+	});
 
-	        // create menu variables
-	        var slideoutMenu = $('.slideout-menu');
-
-	        // toggle open class
-	        slideoutMenu.toggleClass("active");
-	        
-	    });
-
-	    // Build the dropdown button
-	    var toggleHTML = "";
-	        toggleHTML += '<button class="dropdown-toggle">';       
-	        toggleHTML += '<span class="screen-reader-text">Expand Menu</a>';   
-	        toggleHTML += '</button>';
-
-	        // Add dropdown button to relevant menu items
-	    $(".slideout-menu li.menu-item-has-children > a").append(toggleHTML);
-
-	    // When dropdown button is clicked find and toggle that menu
-	    $("button.dropdown-toggle").click(function(e){      
-	        
-	        // Stop default behaviour and bubbling
-	        e.preventDefault();
-	        e.stopPropagation();
-
-	        var lineItem = $(this).closest("li");       
-	        lineItem.find(".sub-menu").slideToggle();
-
-	        $(this).toggleClass("sub-menu-on");
-	    });    	
- 	});
-})(jQuery);
+	menu.find('li.menu-item-has-children > a').after(
+		$('<button>', {
+			type: 'button',
+			class: 'dropdown-toggle',
+			'aria-expanded': 'false',
+			'aria-label': <?php echo wp_json_encode( __( 'Toggle submenu', 'rane-starter' ), JSON_HEX_TAG ); ?>
+		})
+	);
+	menu.on('click', '.dropdown-toggle', function () {
+		const button = $(this);
+		const open = button.attr('aria-expanded') === 'true';
+		button.attr('aria-expanded', String(!open)).toggleClass('sub-menu-on', !open);
+		button.siblings('.sub-menu').toggle(!open);
+	});
+});
 </script>
